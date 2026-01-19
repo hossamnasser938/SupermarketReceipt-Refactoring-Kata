@@ -1,0 +1,8 @@
+apples                             11.94
+  1.99 * 6.000
+toothbrush                          2.97
+  0.99 * 3
+5 for 6.99(apples)                 -2.96
+10% off(toothbrush)                -0.30
+
+Total:                             11.65
