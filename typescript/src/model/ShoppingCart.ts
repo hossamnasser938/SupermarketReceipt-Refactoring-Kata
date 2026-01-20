@@ -74,7 +74,6 @@ export class ShoppingCart {
 
   calculateThreeForTwoDiscount(
     quantityAsInt: number,
-    offer: Offer,
     unitPrice: number,
     quantity: number,
     product: Product,
@@ -92,7 +91,6 @@ export class ShoppingCart {
   }
 
   calculateTenPercentageDiscount(
-    quantityAsInt: number,
     offer: Offer,
     unitPrice: number,
     quantity: number,
@@ -153,7 +151,6 @@ export class ShoppingCart {
         if (offer.offerType == SpecialOfferType.ThreeForTwo) {
           discount = this.calculateThreeForTwoDiscount(
             quantityAsInt,
-            offer,
             unitPrice,
             quantity,
             product,
@@ -162,7 +159,6 @@ export class ShoppingCart {
 
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
           discount = this.calculateTenPercentageDiscount(
-            quantityAsInt,
             offer,
             unitPrice,
             quantity,
