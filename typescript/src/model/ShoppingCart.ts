@@ -80,11 +80,14 @@ export class ShoppingCart {
     product: Product,
     numberOfXs: number,
   ): Discount | null {
-    const discountAmount =
-      quantity * unitPrice -
-      (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
-    const discount = new Discount(product, "3 for 2", discountAmount);
-    return discount;
+    if (quantityAsInt > 2) {
+      const discountAmount =
+        quantity * unitPrice -
+        (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
+      const discount = new Discount(product, "3 for 2", discountAmount);
+      return discount;
+    }
+    return null;
   }
 
   calculateTenPercentageDiscount(
@@ -144,10 +147,7 @@ export class ShoppingCart {
           );
         }
 
-        if (
-          offer.offerType == SpecialOfferType.ThreeForTwo &&
-          quantityAsInt > 2
-        ) {
+        if (offer.offerType == SpecialOfferType.ThreeForTwo) {
           const x = 3;
           const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateThreeForTwoDiscount(
