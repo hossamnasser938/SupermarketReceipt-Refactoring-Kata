@@ -50,7 +50,6 @@ export class ShoppingCart {
   }
 
   calculateTwoForamountDiscount(
-    quantityAsInt: number,
     offer: Offer,
     unitPrice: number,
     quantity: number,
@@ -58,11 +57,10 @@ export class ShoppingCart {
   ): Discount | null {
     const x = 2;
 
-    if (quantityAsInt < 2) return null;
+    if (quantity < 2) return null;
 
     const total =
-      offer.argument * Math.floor(quantityAsInt / x) +
-      (quantityAsInt % 2) * unitPrice;
+      offer.argument * Math.floor(quantity / x) + (quantity % 2) * unitPrice;
     const discountN = unitPrice * quantity - total;
     const discount = new Discount(
       product,
@@ -73,19 +71,18 @@ export class ShoppingCart {
   }
 
   calculateThreeForTwoDiscount(
-    quantityAsInt: number,
     unitPrice: number,
     quantity: number,
     product: Product,
   ): Discount | null {
-    if (quantityAsInt <= 2) return null;
+    if (quantity <= 2) return null;
 
     const x = 3;
-    const numberOfXs = Math.floor(quantityAsInt / x);
+    const numberOfXs = Math.floor(quantity / x);
 
     const discountAmount =
       quantity * unitPrice -
-      (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
+      (numberOfXs * 2 * unitPrice + (quantity % 3) * unitPrice);
     const discount = new Discount(product, "3 for 2", discountAmount);
     return discount;
   }
@@ -105,20 +102,19 @@ export class ShoppingCart {
   }
 
   calculateFiveForAmountDiscount(
-    quantityAsInt: number,
     offer: Offer,
     unitPrice: number,
     quantity: number,
     product: Product,
   ): Discount | null {
-    if (quantityAsInt < 5) return null;
+    if (quantity < 5) return null;
 
     const x = 5;
-    const numberOfXs = Math.floor(quantityAsInt / x);
+    const numberOfXs = Math.floor(quantity / x);
 
     const discountTotal =
       unitPrice * quantity -
-      (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
+      (offer.argument * numberOfXs + (quantity % 5) * unitPrice);
     const discount = new Discount(
       product,
       x + " for " + offer.argument,
@@ -135,12 +131,10 @@ export class ShoppingCart {
       if (offers[productName]) {
         const offer: Offer = offers[productName];
         const unitPrice: number = product.price;
-        let quantityAsInt = quantity;
         let discount: Discount | null = null;
 
         if (offer.offerType == SpecialOfferType.TwoForAmount) {
           discount = this.calculateTwoForamountDiscount(
-            quantityAsInt,
             offer,
             unitPrice,
             quantity,
@@ -150,7 +144,6 @@ export class ShoppingCart {
 
         if (offer.offerType == SpecialOfferType.ThreeForTwo) {
           discount = this.calculateThreeForTwoDiscount(
-            quantityAsInt,
             unitPrice,
             quantity,
             product,
@@ -168,7 +161,6 @@ export class ShoppingCart {
 
         if (offer.offerType == SpecialOfferType.FiveForAmount) {
           discount = this.calculateFiveForAmountDiscount(
-            quantityAsInt,
             offer,
             unitPrice,
             quantity,
