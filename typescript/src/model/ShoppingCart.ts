@@ -115,15 +115,18 @@ export class ShoppingCart {
     numberOfXs: number,
     x: number,
   ): Discount | null {
-    const discountTotal =
-      unitPrice * quantity -
-      (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
-    const discount = new Discount(
-      product,
-      x + " for " + offer.argument,
-      discountTotal,
-    );
-    return discount;
+    if (quantityAsInt >= 5) {
+      const discountTotal =
+        unitPrice * quantity -
+        (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
+      const discount = new Discount(
+        product,
+        x + " for " + offer.argument,
+        discountTotal,
+      );
+      return discount;
+    }
+    return null;
   }
 
   handleOffers(receipt: Receipt, offers: OffersByProduct): void {
@@ -173,10 +176,7 @@ export class ShoppingCart {
           );
         }
 
-        if (
-          offer.offerType == SpecialOfferType.FiveForAmount &&
-          quantityAsInt >= 5
-        ) {
+        if (offer.offerType == SpecialOfferType.FiveForAmount) {
           const x = 5;
           const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateFiveForAmountDiscount(
