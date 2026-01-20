@@ -72,6 +72,21 @@ export class ShoppingCart {
     return null;
   }
 
+  calculateThreeForTwoDiscount(
+    quantityAsInt: number,
+    offer: Offer,
+    unitPrice: number,
+    quantity: number,
+    product: Product,
+    numberOfXs: number,
+  ): Discount | null {
+    const discountAmount =
+      quantity * unitPrice -
+      (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
+    const discount = new Discount(product, "3 for 2", discountAmount);
+    return discount;
+  }
+
   handleOffers(receipt: Receipt, offers: OffersByProduct): void {
     for (const productName in this.productQuantities()) {
       const productQuantity = this._productQuantities[productName];
@@ -102,10 +117,14 @@ export class ShoppingCart {
           offer.offerType == SpecialOfferType.ThreeForTwo &&
           quantityAsInt > 2
         ) {
-          const discountAmount =
-            quantity * unitPrice -
-            (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
-          discount = new Discount(product, "3 for 2", discountAmount);
+          discount = this.calculateThreeForTwoDiscount(
+            quantityAsInt,
+            offer,
+            unitPrice,
+            quantity,
+            product,
+            numberOfXs,
+          );
         }
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
           discount = new Discount(
