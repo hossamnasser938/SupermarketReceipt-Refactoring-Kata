@@ -87,6 +87,22 @@ export class ShoppingCart {
     return discount;
   }
 
+  calculateTenPercentageDiscount(
+    quantityAsInt: number,
+    offer: Offer,
+    unitPrice: number,
+    quantity: number,
+    product: Product,
+    numberOfXs: number,
+  ): Discount | null {
+    const discount = new Discount(
+      product,
+      offer.argument + "% off",
+      (quantity * unitPrice * offer.argument) / 100.0,
+    );
+    return discount;
+  }
+
   handleOffers(receipt: Receipt, offers: OffersByProduct): void {
     for (const productName in this.productQuantities()) {
       const productQuantity = this._productQuantities[productName];
@@ -127,10 +143,13 @@ export class ShoppingCart {
           );
         }
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
-          discount = new Discount(
+          discount = this.calculateTenPercentageDiscount(
+            quantityAsInt,
+            offer,
+            unitPrice,
+            quantity,
             product,
-            offer.argument + "% off",
-            (quantity * unitPrice * offer.argument) / 100.0,
+            numberOfXs,
           );
         }
         if (
