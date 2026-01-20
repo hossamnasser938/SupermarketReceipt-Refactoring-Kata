@@ -5,6 +5,9 @@ export class ReceiptItem {
     public readonly product: Product,
     public readonly quantity: number,
     public readonly price: number,
-    public totalPrice: number,
   ) {}
+
+  get totalPrice() {
+    return this.price * this.quantity;
+  }
 }
