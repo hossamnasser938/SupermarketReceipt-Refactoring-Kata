@@ -103,6 +103,26 @@ export class ShoppingCart {
     return discount;
   }
 
+  calculateFiveForAmountDiscount(
+    quantityAsInt: number,
+    offer: Offer,
+    unitPrice: number,
+    quantity: number,
+    product: Product,
+    numberOfXs: number,
+    x: number,
+  ): Discount | null {
+    const discountTotal =
+      unitPrice * quantity -
+      (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
+    const discount = new Discount(
+      product,
+      x + " for " + offer.argument,
+      discountTotal,
+    );
+    return discount;
+  }
+
   handleOffers(receipt: Receipt, offers: OffersByProduct): void {
     for (const productName in this.productQuantities()) {
       const productQuantity = this._productQuantities[productName];
@@ -156,13 +176,14 @@ export class ShoppingCart {
           offer.offerType == SpecialOfferType.FiveForAmount &&
           quantityAsInt >= 5
         ) {
-          const discountTotal =
-            unitPrice * quantity -
-            (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
-          discount = new Discount(
+          discount = this.calculateFiveForAmountDiscount(
+            quantityAsInt,
+            offer,
+            unitPrice,
+            quantity,
             product,
-            x + " for " + offer.argument,
-            discountTotal,
+            numberOfXs,
+            x,
           );
         }
         if (discount != null) receipt.addDiscount(discount);
