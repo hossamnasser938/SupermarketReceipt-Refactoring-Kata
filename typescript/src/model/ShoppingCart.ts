@@ -57,19 +57,19 @@ export class ShoppingCart {
     product: Product,
   ): Discount | null {
     const x = 2;
-    if (quantityAsInt >= 2) {
-      const total =
-        offer.argument * Math.floor(quantityAsInt / x) +
-        (quantityAsInt % 2) * unitPrice;
-      const discountN = unitPrice * quantity - total;
-      const discount = new Discount(
-        product,
-        "2 for " + offer.argument,
-        discountN,
-      );
-      return discount;
-    }
-    return null;
+
+    if (quantityAsInt < 2) return null;
+
+    const total =
+      offer.argument * Math.floor(quantityAsInt / x) +
+      (quantityAsInt % 2) * unitPrice;
+    const discountN = unitPrice * quantity - total;
+    const discount = new Discount(
+      product,
+      "2 for " + offer.argument,
+      discountN,
+    );
+    return discount;
   }
 
   calculateThreeForTwoDiscount(
