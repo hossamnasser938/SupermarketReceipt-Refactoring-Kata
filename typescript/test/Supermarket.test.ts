@@ -8,6 +8,7 @@ import { SpecialOfferType } from "../src/model/offer/SpecialOfferType";
 import { ProductUnit } from "../src/model/ProductUnit";
 import { ReceiptPrinter } from "../src/ReceiptPrinter";
 import { assert } from "chai";
+import { OfferFactory } from "../src/model/offer/OfferFactory";
 const approvals = require("approvals");
 
 const approvalConfig = {
@@ -17,13 +18,18 @@ const approvalConfig = {
 describe("Supermarket", () => {
   approvals.mocha();
 
+  const catalog: SupermarketCatalog = new FakeCatalog();
+  let teller: Teller;
+
+  beforeEach(() => {
+    teller = new Teller(catalog, new OfferFactory());
+  });
+
   it("No Discount", function (this: any) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
+
     const apples: Product = new Product("apples", ProductUnit.Kilo, 1.99);
     catalog.addProduct(apples);
-
-    const teller: Teller = new Teller(catalog);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(apples, 2.5);
@@ -46,7 +52,6 @@ describe("Supermarket", () => {
 
   it("Ten percent discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const toothbrush: Product = new Product(
       "toothbrush",
       ProductUnit.Each,
@@ -54,7 +59,6 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(
       SpecialOfferType.TenPercentDiscount,
       toothbrush,
@@ -83,7 +87,6 @@ describe("Supermarket", () => {
 
   it("Valid Three for two discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const toothbrush: Product = new Product(
       "toothbrush",
       ProductUnit.Each,
@@ -91,7 +94,6 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, 1);
 
     const cart: ShoppingCart = new ShoppingCart();
@@ -116,7 +118,6 @@ describe("Supermarket", () => {
 
   it("Invalid Three for two discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const toothbrush: Product = new Product(
       "toothbrush",
       ProductUnit.Each,
@@ -124,7 +125,6 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, 1);
 
     const cart: ShoppingCart = new ShoppingCart();
@@ -148,7 +148,6 @@ describe("Supermarket", () => {
 
   it("Valid Two for amount discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const toothbrush: Product = new Product(
       "toothbrush",
       ProductUnit.Each,
@@ -156,7 +155,6 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.TwoForAmount, toothbrush, 1.5);
 
     const cart: ShoppingCart = new ShoppingCart();
@@ -181,7 +179,6 @@ describe("Supermarket", () => {
 
   it("InValid Two for amount discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const toothbrush: Product = new Product(
       "toothbrush",
       ProductUnit.Each,
@@ -189,7 +186,6 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.TwoForAmount, toothbrush, 1);
 
     const cart: ShoppingCart = new ShoppingCart();
@@ -213,11 +209,9 @@ describe("Supermarket", () => {
 
   it("Valid Five for amount discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const apples: Product = new Product("apples", ProductUnit.Kilo, 1.99);
     catalog.addProduct(apples);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples, 6.99);
 
     const cart: ShoppingCart = new ShoppingCart();
@@ -242,11 +236,9 @@ describe("Supermarket", () => {
 
   it("Invalid Five for amount discount", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const apples: Product = new Product("apples", ProductUnit.Kilo, 1.99);
     catalog.addProduct(apples);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples, 6.99);
 
     const cart: ShoppingCart = new ShoppingCart();
@@ -270,7 +262,6 @@ describe("Supermarket", () => {
 
   it("Multiple discounts: Five for amount & Ten percen", function (this) {
     // ARRANGE
-    const catalog: SupermarketCatalog = new FakeCatalog();
     const apples: Product = new Product("apples", ProductUnit.Kilo, 1.99);
     catalog.addProduct(apples);
     const toothbrush: Product = new Product(
@@ -280,7 +271,6 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    const teller: Teller = new Teller(catalog);
     teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples, 6.99);
     teller.addSpecialOffer(SpecialOfferType.TenPercentDiscount, toothbrush, 10);
 

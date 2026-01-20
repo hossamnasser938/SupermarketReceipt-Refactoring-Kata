@@ -1,11 +1,8 @@
 import { Product } from "./Product";
-import { SupermarketCatalog } from "./SupermarketCatalog";
 import * as _ from "lodash";
 import { ProductQuantity } from "./ProductQuantity";
-import { Discount } from "./Discount";
 import { Receipt } from "./Receipt";
 import { Offer } from "./offer/Offer";
-import { SpecialOfferType } from "./offer/SpecialOfferType";
 
 type ProductQuantities = { [productName: string]: ProductQuantity };
 export type OffersByProduct = { [productName: string]: Offer };
@@ -49,126 +46,14 @@ export class ShoppingCart {
     return new ProductQuantity(product, productQuantity.quantity + quantity);
   }
 
-  calculateTwoForamountDiscount(
-    product: Product,
-    quantity: number,
-    offer: Offer,
-  ): Discount | null {
-    const x = 2;
-
-    if (quantity < 2) return null;
-
-    const unitPrice = product.price;
-
-    const total =
-      offer.argument * Math.floor(quantity / x) + (quantity % 2) * unitPrice;
-    const discountN = unitPrice * quantity - total;
-    const discount = new Discount(
-      product,
-      "2 for " + offer.argument,
-      discountN,
-    );
-    return discount;
-  }
-
-  calculateThreeForTwoDiscount(
-    product: Product,
-    quantity: number,
-    offer: Offer,
-  ): Discount | null {
-    if (quantity <= 2) return null;
-
-    const x = 3;
-    const numberOfXs = Math.floor(quantity / x);
-
-    const unitPrice = product.price;
-
-    const discountAmount =
-      quantity * unitPrice -
-      (numberOfXs * 2 * unitPrice + (quantity % 3) * unitPrice);
-    const discount = new Discount(product, "3 for 2", discountAmount);
-    return discount;
-  }
-
-  calculateTenPercentageDiscount(
-    product: Product,
-    quantity: number,
-    offer: Offer,
-  ): Discount | null {
-    const unitPrice = product.price;
-
-    const discount = new Discount(
-      product,
-      offer.argument + "% off",
-      (quantity * unitPrice * offer.argument) / 100.0,
-    );
-
-    return discount;
-  }
-
-  calculateFiveForAmountDiscount(
-    product: Product,
-    quantity: number,
-    offer: Offer,
-  ): Discount | null {
-    if (quantity < 5) return null;
-
-    const x = 5;
-    const numberOfXs = Math.floor(quantity / x);
-
-    const unitPrice = product.price;
-
-    const discountTotal =
-      unitPrice * quantity -
-      (offer.argument * numberOfXs + (quantity % 5) * unitPrice);
-    const discount = new Discount(
-      product,
-      x + " for " + offer.argument,
-      discountTotal,
-    );
-    return discount;
-  }
-
   handleOffers(receipt: Receipt, offers: OffersByProduct): void {
     for (const productName in this.productQuantities()) {
       const productQuantity = this._productQuantities[productName];
-      const product = productQuantity.product;
-      const quantity: number = this._productQuantities[productName].quantity;
+      const quantity: number = productQuantity.quantity;
       if (offers[productName]) {
         const offer: Offer = offers[productName];
-        let discount: Discount | null = null;
 
-        if (offer.offerType == SpecialOfferType.TwoForAmount) {
-          discount = this.calculateTwoForamountDiscount(
-            product,
-            quantity,
-            offer,
-          );
-        }
-
-        if (offer.offerType == SpecialOfferType.ThreeForTwo) {
-          discount = this.calculateThreeForTwoDiscount(
-            product,
-            quantity,
-            offer,
-          );
-        }
-
-        if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
-          discount = this.calculateTenPercentageDiscount(
-            product,
-            quantity,
-            offer,
-          );
-        }
-
-        if (offer.offerType == SpecialOfferType.FiveForAmount) {
-          discount = this.calculateFiveForAmountDiscount(
-            product,
-            quantity,
-            offer,
-          );
-        }
+        const discount = offer.calculateDiscount(quantity);
 
         if (discount != null) receipt.addDiscount(discount);
       }
