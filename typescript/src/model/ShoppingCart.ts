@@ -112,10 +112,11 @@ export class ShoppingCart {
     unitPrice: number,
     quantity: number,
     product: Product,
-    numberOfXs: number,
-    x: number,
   ): Discount | null {
     if (quantityAsInt < 5) return null;
+
+    const x = 5;
+    const numberOfXs = Math.floor(quantityAsInt / x);
 
     const discountTotal =
       unitPrice * quantity -
@@ -170,16 +171,12 @@ export class ShoppingCart {
         }
 
         if (offer.offerType == SpecialOfferType.FiveForAmount) {
-          const x = 5;
-          const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateFiveForAmountDiscount(
             quantityAsInt,
             offer,
             unitPrice,
             quantity,
             product,
-            numberOfXs,
-            x,
           );
         }
 
