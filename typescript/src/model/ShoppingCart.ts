@@ -97,7 +97,6 @@ export class ShoppingCart {
     unitPrice: number,
     quantity: number,
     product: Product,
-    numberOfXs: number,
   ): Discount | null {
     const discount = new Discount(
       product,
@@ -161,15 +160,12 @@ export class ShoppingCart {
         }
 
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
-          let x = 1;
-          const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateTenPercentageDiscount(
             quantityAsInt,
             offer,
             unitPrice,
             quantity,
             product,
-            numberOfXs,
           );
         }
 
