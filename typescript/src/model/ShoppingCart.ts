@@ -80,14 +80,13 @@ export class ShoppingCart {
     product: Product,
     numberOfXs: number,
   ): Discount | null {
-    if (quantityAsInt > 2) {
-      const discountAmount =
-        quantity * unitPrice -
-        (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
-      const discount = new Discount(product, "3 for 2", discountAmount);
-      return discount;
-    }
-    return null;
+    if (quantityAsInt <= 2) return null;
+
+    const discountAmount =
+      quantity * unitPrice -
+      (numberOfXs * 2 * unitPrice + (quantityAsInt % 3) * unitPrice);
+    const discount = new Discount(product, "3 for 2", discountAmount);
+    return discount;
   }
 
   calculateTenPercentageDiscount(
