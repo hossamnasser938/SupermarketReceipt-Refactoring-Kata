@@ -4,8 +4,8 @@ import * as _ from "lodash";
 import { ProductQuantity } from "./ProductQuantity";
 import { Discount } from "./Discount";
 import { Receipt } from "./Receipt";
-import { Offer } from "./Offer";
-import { SpecialOfferType } from "./SpecialOfferType";
+import { Offer } from "./offer/Offer";
+import { SpecialOfferType } from "./offer/SpecialOfferType";
 
 type ProductQuantities = { [productName: string]: ProductQuantity };
 export type OffersByProduct = { [productName: string]: Offer };

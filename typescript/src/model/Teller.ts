@@ -2,8 +2,8 @@ import { SupermarketCatalog } from "./SupermarketCatalog";
 import { OffersByProduct, ShoppingCart } from "./ShoppingCart";
 import { Product } from "./Product";
 import { Receipt } from "./Receipt";
-import { Offer } from "./Offer";
-import { SpecialOfferType } from "./SpecialOfferType";
+import { Offer } from "./offer/Offer";
+import { SpecialOfferType } from "./offer/SpecialOfferType";
 
 export class Teller {
   private offers: OffersByProduct = {};
