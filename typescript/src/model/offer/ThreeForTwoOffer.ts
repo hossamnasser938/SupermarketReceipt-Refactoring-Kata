@@ -1,19 +1,26 @@
 import { Discount } from "../Discount";
-import { Offer } from "./Offer";
+import { ReceiptItem } from "../ReceiptItem";
+import { SingleProductOffer } from "./SingleProductOffer";
 
-export class ThreeForTwoOffer extends Offer {
-  calculateDiscount(quantity: number): Discount | null {
+export class ThreeForTwoOffer extends SingleProductOffer {
+  calculateDiscount(receiptItems: ReceiptItem[]): Discount | null {
+    const receiptItem = this.getReceiptItem(receiptItems);
+
+    if (!receiptItem) return null;
+
+    const { product, quantity } = receiptItem;
+
     if (quantity <= 2) return null;
 
     const x = 3;
     const numberOfXs = Math.floor(quantity / x);
 
-    const unitPrice = this.product.price;
+    const unitPrice = product.price;
 
     const discountAmount =
       quantity * unitPrice -
       (numberOfXs * 2 * unitPrice + (quantity % 3) * unitPrice);
-    const discount = new Discount(this.product, "3 for 2", discountAmount);
+    const discount = new Discount(product, "3 for 2", discountAmount);
     return discount;
   }
 }

@@ -1,28 +1,23 @@
 import { SupermarketCatalog } from "./SupermarketCatalog";
-import { OffersByProduct, ShoppingCart } from "./ShoppingCart";
+import { ShoppingCart } from "./ShoppingCart";
 import { Product } from "./Product";
 import { Receipt } from "./Receipt";
-import { Offer } from "./offer/Offer";
 import { SpecialOfferType } from "./offer/SpecialOfferType";
 import { OfferFactory } from "./offer/OfferFactory";
+import { Offer } from "./offer/Offer";
 
 export class Teller {
-  private offers: OffersByProduct = {};
+  private offers: Offer[] = [];
 
-  public constructor(
-    private readonly catalog: SupermarketCatalog,
-    public readonly offerFactory: OfferFactory,
-  ) {}
+  public constructor(public readonly offerFactory: OfferFactory) {}
 
   public addSpecialOffer(
     offerType: SpecialOfferType,
-    product: Product,
+    products: Product[],
     argument: number,
   ): void {
-    this.offers[product.name] = this.offerFactory.createOffer(
-      offerType,
-      product,
-      argument,
+    this.offers.push(
+      this.offerFactory.createOffer(offerType, products, argument),
     );
   }
 

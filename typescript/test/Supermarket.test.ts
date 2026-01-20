@@ -22,7 +22,7 @@ describe("Supermarket", () => {
   let teller: Teller;
 
   beforeEach(() => {
-    teller = new Teller(catalog, new OfferFactory());
+    teller = new Teller(new OfferFactory());
   });
 
   it("No Discount", function (this: any) {
@@ -61,7 +61,7 @@ describe("Supermarket", () => {
 
     teller.addSpecialOffer(
       SpecialOfferType.TenPercentDiscount,
-      toothbrush,
+      [toothbrush],
       10.0,
     );
 
@@ -94,7 +94,7 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, 1);
+    teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, [toothbrush], 1);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(toothbrush, 3);
@@ -125,7 +125,7 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, toothbrush, 1);
+    teller.addSpecialOffer(SpecialOfferType.ThreeForTwo, [toothbrush], 1);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(toothbrush, 1);
@@ -155,7 +155,7 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    teller.addSpecialOffer(SpecialOfferType.TwoForAmount, toothbrush, 1.5);
+    teller.addSpecialOffer(SpecialOfferType.TwoForAmount, [toothbrush], 1.5);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(toothbrush, 4);
@@ -186,7 +186,7 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    teller.addSpecialOffer(SpecialOfferType.TwoForAmount, toothbrush, 1);
+    teller.addSpecialOffer(SpecialOfferType.TwoForAmount, [toothbrush], 1);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(toothbrush, 1);
@@ -212,7 +212,7 @@ describe("Supermarket", () => {
     const apples: Product = new Product("apples", ProductUnit.Kilo, 1.99);
     catalog.addProduct(apples);
 
-    teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples, 6.99);
+    teller.addSpecialOffer(SpecialOfferType.FiveForAmount, [apples], 6.99);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(apples, 6);
@@ -239,7 +239,7 @@ describe("Supermarket", () => {
     const apples: Product = new Product("apples", ProductUnit.Kilo, 1.99);
     catalog.addProduct(apples);
 
-    teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples, 6.99);
+    teller.addSpecialOffer(SpecialOfferType.FiveForAmount, [apples], 6.99);
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(apples, 3);
@@ -271,8 +271,12 @@ describe("Supermarket", () => {
     );
     catalog.addProduct(toothbrush);
 
-    teller.addSpecialOffer(SpecialOfferType.FiveForAmount, apples, 6.99);
-    teller.addSpecialOffer(SpecialOfferType.TenPercentDiscount, toothbrush, 10);
+    teller.addSpecialOffer(SpecialOfferType.FiveForAmount, [apples], 6.99);
+    teller.addSpecialOffer(
+      SpecialOfferType.TenPercentDiscount,
+      [toothbrush],
+      10,
+    );
 
     const cart: ShoppingCart = new ShoppingCart();
     cart.addItemQuantity(apples, 6);

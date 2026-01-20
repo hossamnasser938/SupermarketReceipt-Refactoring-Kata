@@ -5,7 +5,6 @@ import { Receipt } from "./Receipt";
 import { Offer } from "./offer/Offer";
 
 type ProductQuantities = { [productName: string]: ProductQuantity };
-export type OffersByProduct = { [productName: string]: Offer };
 
 export class ShoppingCart {
   private readonly items: ProductQuantity[] = [];
@@ -46,17 +45,10 @@ export class ShoppingCart {
     return new ProductQuantity(product, productQuantity.quantity + quantity);
   }
 
-  handleOffers(receipt: Receipt, offers: OffersByProduct): void {
-    for (const productName in this.productQuantities()) {
-      const productQuantity = this._productQuantities[productName];
-      const quantity: number = productQuantity.quantity;
-      if (offers[productName]) {
-        const offer: Offer = offers[productName];
-
-        const discount = offer.calculateDiscount(quantity);
-
-        if (discount != null) receipt.addDiscount(discount);
-      }
+  handleOffers(receipt: Receipt, offers: Offer[]): void {
+    for (const offer of offers) {
+      const discount = offer.calculateDiscount(receipt.getItems());
+      if (discount != null) receipt.addDiscount(discount);
     }
   }
 }

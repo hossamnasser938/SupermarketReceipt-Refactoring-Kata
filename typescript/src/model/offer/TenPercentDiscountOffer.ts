@@ -1,12 +1,19 @@
 import { Discount } from "../Discount";
-import { Offer } from "./Offer";
+import { ReceiptItem } from "../ReceiptItem";
+import { SingleProductOffer } from "./SingleProductOffer";
 
-export class TenPercentDiscountOffer extends Offer {
-  calculateDiscount(quantity: number): Discount | null {
-    const unitPrice = this.product.price;
+export class TenPercentDiscountOffer extends SingleProductOffer {
+  calculateDiscount(receiptItems: ReceiptItem[]): Discount | null {
+    const receiptItem = this.getReceiptItem(receiptItems);
+
+    if (!receiptItem) return null;
+
+    const { product, quantity } = receiptItem;
+
+    const unitPrice = product.price;
 
     const discount = new Discount(
-      this.product,
+      product,
       this.argument + "% off",
       (quantity * unitPrice * this.argument) / 100.0,
     );

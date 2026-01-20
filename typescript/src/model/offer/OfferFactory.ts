@@ -9,18 +9,18 @@ import { TwoForAmountOffer } from "./TwoForAmountOffer";
 export class OfferFactory {
   createOffer(
     offerType: SpecialOfferType,
-    product: Product,
+    products: Product[],
     argument: number,
   ): Offer {
     switch (offerType) {
       case SpecialOfferType.FiveForAmount:
-        return new FiveForAmountOffer(product, argument);
+        return new FiveForAmountOffer(products, argument);
       case SpecialOfferType.TenPercentDiscount:
-        return new TenPercentDiscountOffer(product, argument);
+        return new TenPercentDiscountOffer(products, argument);
       case SpecialOfferType.ThreeForTwo:
-        return new ThreeForTwoOffer(product, argument);
+        return new ThreeForTwoOffer(products, argument);
       case SpecialOfferType.TwoForAmount:
-        return new TwoForAmountOffer(product, argument);
+        return new TwoForAmountOffer(products, argument);
       default:
         throw new Error(`Unknown offerType: ${offerType}`);
     }
