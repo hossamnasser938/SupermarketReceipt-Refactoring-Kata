@@ -78,9 +78,11 @@ export class ShoppingCart {
     unitPrice: number,
     quantity: number,
     product: Product,
-    numberOfXs: number,
   ): Discount | null {
     if (quantityAsInt <= 2) return null;
+
+    const x = 3;
+    const numberOfXs = Math.floor(quantityAsInt / x);
 
     const discountAmount =
       quantity * unitPrice -
@@ -149,15 +151,12 @@ export class ShoppingCart {
         }
 
         if (offer.offerType == SpecialOfferType.ThreeForTwo) {
-          const x = 3;
-          const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateThreeForTwoDiscount(
             quantityAsInt,
             offer,
             unitPrice,
             quantity,
             product,
-            numberOfXs,
           );
         }
 
