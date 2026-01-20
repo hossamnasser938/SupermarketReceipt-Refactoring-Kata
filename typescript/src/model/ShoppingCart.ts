@@ -74,6 +74,7 @@ export class ShoppingCart {
   calculateThreeForTwoDiscount(
     product: Product,
     quantity: number,
+    offer: Offer,
   ): Discount | null {
     if (quantity <= 2) return null;
 
@@ -146,7 +147,11 @@ export class ShoppingCart {
         }
 
         if (offer.offerType == SpecialOfferType.ThreeForTwo) {
-          discount = this.calculateThreeForTwoDiscount(product, quantity);
+          discount = this.calculateThreeForTwoDiscount(
+            product,
+            quantity,
+            offer,
+          );
         }
 
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
