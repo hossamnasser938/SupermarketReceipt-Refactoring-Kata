@@ -50,9 +50,9 @@ export class ShoppingCart {
   }
 
   calculateTwoForamountDiscount(
-    offer: Offer,
-    quantity: number,
     product: Product,
+    quantity: number,
+    offer: Offer,
   ): Discount | null {
     const x = 2;
 
@@ -72,8 +72,8 @@ export class ShoppingCart {
   }
 
   calculateThreeForTwoDiscount(
-    quantity: number,
     product: Product,
+    quantity: number,
   ): Discount | null {
     if (quantity <= 2) return null;
 
@@ -90,9 +90,9 @@ export class ShoppingCart {
   }
 
   calculateTenPercentageDiscount(
-    offer: Offer,
-    quantity: number,
     product: Product,
+    quantity: number,
+    offer: Offer,
   ): Discount | null {
     const unitPrice = product.price;
 
@@ -106,9 +106,9 @@ export class ShoppingCart {
   }
 
   calculateFiveForAmountDiscount(
-    offer: Offer,
-    quantity: number,
     product: Product,
+    quantity: number,
+    offer: Offer,
   ): Discount | null {
     if (quantity < 5) return null;
 
@@ -139,29 +139,29 @@ export class ShoppingCart {
 
         if (offer.offerType == SpecialOfferType.TwoForAmount) {
           discount = this.calculateTwoForamountDiscount(
-            offer,
-            quantity,
             product,
+            quantity,
+            offer,
           );
         }
 
         if (offer.offerType == SpecialOfferType.ThreeForTwo) {
-          discount = this.calculateThreeForTwoDiscount(quantity, product);
+          discount = this.calculateThreeForTwoDiscount(product, quantity);
         }
 
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
           discount = this.calculateTenPercentageDiscount(
-            offer,
-            quantity,
             product,
+            quantity,
+            offer,
           );
         }
 
         if (offer.offerType == SpecialOfferType.FiveForAmount) {
           discount = this.calculateFiveForAmountDiscount(
-            offer,
-            quantity,
             product,
+            quantity,
+            offer,
           );
         }
 
