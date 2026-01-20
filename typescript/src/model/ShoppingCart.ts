@@ -114,18 +114,17 @@ export class ShoppingCart {
     numberOfXs: number,
     x: number,
   ): Discount | null {
-    if (quantityAsInt >= 5) {
-      const discountTotal =
-        unitPrice * quantity -
-        (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
-      const discount = new Discount(
-        product,
-        x + " for " + offer.argument,
-        discountTotal,
-      );
-      return discount;
-    }
-    return null;
+    if (quantityAsInt < 5) return null;
+
+    const discountTotal =
+      unitPrice * quantity -
+      (offer.argument * numberOfXs + (quantityAsInt % 5) * unitPrice);
+    const discount = new Discount(
+      product,
+      x + " for " + offer.argument,
+      discountTotal,
+    );
+    return discount;
   }
 
   handleOffers(receipt: Receipt, offers: OffersByProduct): void {
