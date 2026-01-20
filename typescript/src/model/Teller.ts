@@ -26,7 +26,7 @@ export class Teller {
       let quantity = pq.quantity;
       receipt.addProduct(p, quantity);
     }
-    theCart.handleOffers(receipt, this.offers, this.catalog);
+    theCart.handleOffers(receipt, this.offers);
 
     return receipt;
   }

@@ -49,11 +49,7 @@ export class ShoppingCart {
     return new ProductQuantity(product, productQuantity.quantity + quantity);
   }
 
-  handleOffers(
-    receipt: Receipt,
-    offers: OffersByProduct,
-    catalog: SupermarketCatalog,
-  ): void {
+  handleOffers(receipt: Receipt, offers: OffersByProduct): void {
     for (const productName in this.productQuantities()) {
       const productQuantity = this._productQuantities[productName];
       const product = productQuantity.product;
