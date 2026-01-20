@@ -60,7 +60,7 @@ export class ShoppingCart {
       const quantity: number = this._productQuantities[productName].quantity;
       if (offers[productName]) {
         const offer: Offer = offers[productName];
-        const unitPrice: number = catalog.getUnitPrice(product);
+        const unitPrice: number = product.price;
         let quantityAsInt = quantity;
         let discount: Discount | null = null;
         let x = 1;

@@ -24,8 +24,7 @@ export class Teller {
     for (let pq of productQuantities) {
       let p = pq.product;
       let quantity = pq.quantity;
-      let unitPrice = this.catalog.getUnitPrice(p);
-      receipt.addProduct(p, quantity, unitPrice);
+      receipt.addProduct(p, quantity);
     }
     theCart.handleOffers(receipt, this.offers, this.catalog);
 

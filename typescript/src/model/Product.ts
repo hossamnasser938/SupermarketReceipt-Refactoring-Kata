@@ -4,5 +4,6 @@ export class Product {
   constructor(
     public readonly name: string,
     public readonly unit: ProductUnit,
+    public readonly price: number,
   ) {}
 }

@@ -18,8 +18,8 @@ export class Receipt {
     return total;
   }
 
-  public addProduct(p: Product, quantity: number, price: number): void {
-    this.items.push(new ReceiptItem(p, quantity, price));
+  public addProduct(p: Product, quantity: number): void {
+    this.items.push(new ReceiptItem(p, quantity));
   }
 
   public getItems(): ReceiptItem[] {
