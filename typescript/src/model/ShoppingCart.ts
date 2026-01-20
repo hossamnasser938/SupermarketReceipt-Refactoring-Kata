@@ -133,10 +133,8 @@ export class ShoppingCart {
         const unitPrice: number = product.price;
         let quantityAsInt = quantity;
         let discount: Discount | null = null;
-        let x = 1;
-        if (offer.offerType == SpecialOfferType.ThreeForTwo) {
-          x = 3;
-        } else if (offer.offerType == SpecialOfferType.TwoForAmount) {
+
+        if (offer.offerType == SpecialOfferType.TwoForAmount) {
           discount = this.calculateTwoForamountDiscount(
             quantityAsInt,
             offer,
@@ -145,14 +143,13 @@ export class ShoppingCart {
             product,
           );
         }
-        if (offer.offerType == SpecialOfferType.FiveForAmount) {
-          x = 5;
-        }
-        const numberOfXs = Math.floor(quantityAsInt / x);
+
         if (
           offer.offerType == SpecialOfferType.ThreeForTwo &&
           quantityAsInt > 2
         ) {
+          const x = 3;
+          const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateThreeForTwoDiscount(
             quantityAsInt,
             offer,
@@ -162,7 +159,10 @@ export class ShoppingCart {
             numberOfXs,
           );
         }
+
         if (offer.offerType == SpecialOfferType.TenPercentDiscount) {
+          let x = 1;
+          const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateTenPercentageDiscount(
             quantityAsInt,
             offer,
@@ -172,10 +172,13 @@ export class ShoppingCart {
             numberOfXs,
           );
         }
+
         if (
           offer.offerType == SpecialOfferType.FiveForAmount &&
           quantityAsInt >= 5
         ) {
+          const x = 5;
+          const numberOfXs = Math.floor(quantityAsInt / x);
           discount = this.calculateFiveForAmountDiscount(
             quantityAsInt,
             offer,
@@ -186,6 +189,7 @@ export class ShoppingCart {
             x,
           );
         }
+
         if (discount != null) receipt.addDiscount(discount);
       }
     }
