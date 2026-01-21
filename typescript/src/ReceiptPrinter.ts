@@ -25,7 +25,7 @@ export class ReceiptPrinter {
     return line;
   }
 
-  getDiscountLine(discount: Discount) {
+  private getDiscountLine(discount: Discount) {
     let line = "";
     let productPresentation = discount.productPresentation;
     let pricePresentation = this.format2Decimals(discount.discountAmount);
@@ -48,6 +48,21 @@ export class ReceiptPrinter {
     return line;
   }
 
+  private getTotalLine(receipt: Receipt) {
+    let totalLine = "";
+
+    let pricePresentation = this.format2Decimals(receipt.getTotalPrice());
+    let total = "Total: ";
+    let whitespace = ReceiptPrinter.getWhitespace(
+      this.columns - total.length - pricePresentation.length,
+    );
+    totalLine += total;
+    totalLine += whitespace;
+    totalLine += pricePresentation;
+
+    return totalLine;
+  }
+
   public printReceipt(receipt: Receipt): string {
     let result = "";
     for (const item of receipt.getItems()) {
@@ -61,16 +76,7 @@ export class ReceiptPrinter {
 
     result += this.EOL;
 
-    let totalLine = "";
-
-    let pricePresentation = this.format2Decimals(receipt.getTotalPrice());
-    let total = "Total: ";
-    let whitespace = ReceiptPrinter.getWhitespace(
-      this.columns - total.length - pricePresentation.length,
-    );
-    totalLine += total;
-    totalLine += whitespace;
-    totalLine += pricePresentation;
+    const totalLine = this.getTotalLine(receipt);
 
     result += totalLine;
 
