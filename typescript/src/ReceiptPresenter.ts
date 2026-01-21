@@ -30,18 +30,18 @@ export abstract class ReceiptPresenter {
     return " ".repeat(whitespaceSize);
   }
 
-  abstract _layoutTotalLine(pricePresentation: string): void;
+  abstract _layoutTotalLine(formatedPrice: string): void;
 
   layoutTotalLine(totalPrice: number) {
-    let pricePresentation = this.format2Decimals(totalPrice);
+    let formatedPrice = this.format2Decimals(totalPrice);
 
-    this._layoutTotalLine(pricePresentation);
+    this._layoutTotalLine(formatedPrice);
   }
 
   abstract _layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
-    pricePresentation: string,
+    formatedPrice: string,
   ): void;
 
   layoutDiscountLine(
@@ -49,22 +49,44 @@ export abstract class ReceiptPresenter {
     discountProductDescription: string,
     discountAmount: number,
   ) {
-    let pricePresentation = this.format2Decimals(discountAmount);
+    let formatedPrice = this.format2Decimals(discountAmount);
 
     this._layoutDiscountLine(
       discountDescription,
       discountProductDescription,
-      pricePresentation,
+      formatedPrice,
     );
   }
 
-  abstract layoutItemReceiptLine(
+  abstract _layoutItemReceiptLine(
+    itemProductName: string,
+    quantityPresentation: string,
+    itemQuantity: number,
+    formatedUnitPrice: string,
+    formatedPrice: string,
+  ): void;
+
+  layoutItemReceiptLine(
     itemProductName: string,
     itemProductUnit: ProductUnit,
     itemQuantity: number,
     itemPrice: number,
     itemTotalPrice: number,
-  ): void;
+  ) {
+    let formatedPrice = this.format2Decimals(itemTotalPrice);
+    let quantityPresentation = this.presentQuantity(
+      itemProductUnit,
+      itemQuantity,
+    );
+    let formatedUnitPrice = this.format2Decimals(itemPrice);
+    this._layoutItemReceiptLine(
+      itemProductName,
+      quantityPresentation,
+      itemQuantity,
+      formatedUnitPrice,
+      formatedPrice,
+    );
+  }
 
   abstract getResult(): string;
 }

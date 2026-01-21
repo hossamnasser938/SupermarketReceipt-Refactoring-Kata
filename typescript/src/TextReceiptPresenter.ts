@@ -5,16 +5,16 @@ export class TextReceiptPresenter extends ReceiptPresenter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
   private result: string = "";
 
-  _layoutTotalLine(pricePresentation: string) {
+  _layoutTotalLine(formatedPrice: string) {
     const whitespaceSize =
-      this.columns - this.TOTAL_WORD.length - pricePresentation.length;
+      this.columns - this.TOTAL_WORD.length - formatedPrice.length;
     const whitespace = this.getWhitespace(whitespaceSize);
 
     let line = this.EOL;
 
     line += this.TOTAL_WORD;
     line += whitespace;
-    line += pricePresentation;
+    line += formatedPrice;
 
     this.result += line;
   }
@@ -22,7 +22,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
   _layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
-    pricePresentation: string,
+    formatedPrice: string,
   ) {
     let line = "";
     line += discountDescription;
@@ -34,33 +34,31 @@ export class TextReceiptPresenter extends ReceiptPresenter {
         3 -
         discountProductDescription.length -
         discountDescription.length -
-        pricePresentation.length,
+        formatedPrice.length,
     );
     line += "-";
-    line += pricePresentation;
+    line += formatedPrice;
     line += this.EOL;
 
     this.result += line;
   }
 
-  layoutItemReceiptLine(
+  _layoutItemReceiptLine(
     itemProductName: string,
-    itemProductUnit: ProductUnit,
+    quantityPresentation: string,
     itemQuantity: number,
-    itemPrice: number,
-    itemTotalPrice: number,
+    formatedUnitPrice: string,
+    formatedPrice: string,
   ) {
-    let price = this.format2Decimals(itemTotalPrice);
-    let quantity = this.presentQuantity(itemProductUnit, itemQuantity);
-    let unitPrice = this.format2Decimals(itemPrice);
-
-    let whitespaceSize = this.columns - itemProductName.length - price.length;
+    let whitespaceSize =
+      this.columns - itemProductName.length - formatedPrice.length;
     const whiteSpace = this.getWhitespace(whitespaceSize);
 
-    let line = itemProductName + whiteSpace + price + this.EOL;
+    let line = itemProductName + whiteSpace + formatedPrice + this.EOL;
 
     if (itemQuantity != 1) {
-      line += "  " + unitPrice + " * " + quantity + this.EOL;
+      line +=
+        "  " + formatedUnitPrice + " * " + quantityPresentation + this.EOL;
     }
 
     this.result += line;
