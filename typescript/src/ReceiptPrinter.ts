@@ -25,20 +25,22 @@ export class ReceiptPrinter {
     return line;
   }
 
-  private getDiscountLine(discount: Discount) {
+  private getDiscountLine(
+    discountDescription: string,
+    discountProductPresentation: string,
+    discountAmount: number,
+  ) {
     let line = "";
-    let productPresentation = discount.productPresentation;
-    let pricePresentation = this.format2Decimals(discount.discountAmount);
-    let description = discount.description;
-    line += description;
+    let pricePresentation = this.format2Decimals(discountAmount);
+    line += discountDescription;
     line += "(";
-    line += productPresentation;
+    line += discountProductPresentation;
     line += ")";
     line += ReceiptPrinter.getWhitespace(
       this.columns -
         3 -
-        productPresentation.length -
-        description.length -
+        discountProductPresentation.length -
+        discountDescription.length -
         pricePresentation.length,
     );
     line += "-";
@@ -70,7 +72,11 @@ export class ReceiptPrinter {
       result += line;
     }
     for (const discount of receipt.getDiscounts()) {
-      const line = this.getDiscountLine(discount);
+      const line = this.getDiscountLine(
+        discount.description,
+        discount.productPresentation,
+        discount.discountAmount,
+      );
       result += line;
     }
 
