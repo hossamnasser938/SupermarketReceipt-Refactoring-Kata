@@ -49,7 +49,7 @@ export class ReceiptPrinter {
   }
 
   private getTotalLine(totalPrice: number) {
-    let totalLine = "";
+    let totalLine = this.EOL;
 
     let pricePresentation = this.format2Decimals(totalPrice);
     let total = "Total: ";
@@ -73,8 +73,6 @@ export class ReceiptPrinter {
       const line = this.getDiscountLine(discount);
       result += line;
     }
-
-    result += this.EOL;
 
     const totalLine = this.getTotalLine(receipt.getTotalPrice());
 
