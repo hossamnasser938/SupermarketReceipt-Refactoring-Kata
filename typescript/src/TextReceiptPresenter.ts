@@ -4,7 +4,7 @@ import { ReceiptPresenter } from "./ReceiptPresenter";
 export class TextReceiptPresenter extends ReceiptPresenter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
 
-  getTotalLine(totalPrice: number): string {
+  layoutTotalLine(totalPrice: number): string {
     let pricePresentation = this.format2Decimals(totalPrice);
 
     const whitespaceSize =
@@ -20,7 +20,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     return line;
   }
 
-  getDiscountLine(
+  layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
     discountAmount: number,
@@ -46,7 +46,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     return line;
   }
 
-  getItemReceiptLine(
+  layoutItemReceiptLine(
     itemProductName: string,
     itemProductUnit: ProductUnit,
     itemQuantity: number,
@@ -67,5 +67,9 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     }
 
     return line;
+  }
+
+  getResult(): string {
+    throw new Error("Method not implemented.");
   }
 }

@@ -30,19 +30,21 @@ export abstract class ReceiptPresenter {
     return " ".repeat(whitespaceSize);
   }
 
-  abstract getTotalLine(totalPrice: number): string;
+  abstract layoutTotalLine(totalPrice: number): string;
 
-  abstract getDiscountLine(
+  abstract layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
     discountAmount: number,
   ): string;
 
-  abstract getItemReceiptLine(
+  abstract layoutItemReceiptLine(
     itemProductName: string,
     itemProductUnit: ProductUnit,
     itemQuantity: number,
     itemPrice: number,
     itemTotalPrice: number,
   ): string;
+
+  abstract getResult(): string;
 }

@@ -9,6 +9,7 @@ import { ProductUnit } from "../src/model/ProductUnit";
 import { ReceiptPrinter } from "../src/ReceiptPrinter";
 import { assert } from "chai";
 import { OfferFactory } from "../src/model/offer/OfferFactory";
+import { TextReceiptPresenter } from "../src/TextReceiptPresenter";
 const approvals = require("approvals");
 
 const approvalConfig = {
@@ -47,7 +48,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 2.5 * 1.99, 0.01);
     assert.equal(receiptItem.quantity, 2.5);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Ten percent discount", function (this) {
@@ -82,7 +86,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 2 * 0.99, 0.01);
     assert.equal(receiptItem.quantity, 2);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Valid Three for two discount", function (this) {
@@ -113,7 +120,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 3 * 0.99, 0.01);
     assert.equal(receiptItem.quantity, 3);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Invalid Three for two discount", function (this) {
@@ -143,7 +153,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 0.99, 0.01);
     assert.equal(receiptItem.quantity, 1);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Valid Two for amount discount", function (this) {
@@ -174,7 +187,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 4 * 0.99, 0.01);
     assert.equal(receiptItem.quantity, 4);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("InValid Two for amount discount", function (this) {
@@ -204,7 +220,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 0.99, 0.01);
     assert.equal(receiptItem.quantity, 1);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Valid Five for amount discount", function (this) {
@@ -231,7 +250,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 6 * 1.99, 0.01);
     assert.equal(receiptItem.quantity, 6);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Invalid Five for amount discount", function (this) {
@@ -257,7 +279,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem.totalPrice, 3 * 1.99, 0.01);
     assert.equal(receiptItem.quantity, 3);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Multiple discounts: Five for amount & Ten percen", function (this) {
@@ -308,7 +333,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem2.totalPrice, 3 * 0.99, 0.01);
     assert.equal(receiptItem2.quantity, 3);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Product bundle discount: one instance of the bundle", function (this) {
@@ -358,7 +386,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem2.totalPrice, 0.99, 0.01);
     assert.equal(receiptItem2.quantity, 1);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Product bundle discount: exact multi instances of the bundle", function (this) {
@@ -412,7 +443,10 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem2.totalPrice, 3 * 0.99, 0.01);
     assert.equal(receiptItem2.quantity, 3);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 
   it("Product bundle discount: not exact multi instances of the bundle", function (this) {
@@ -466,6 +500,9 @@ describe("Supermarket", () => {
     assert.approximately(receiptItem2.totalPrice, 2 * 0.99, 0.01);
     assert.equal(receiptItem2.quantity, 2);
 
-    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+    this.verify(
+      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
   });
 });
