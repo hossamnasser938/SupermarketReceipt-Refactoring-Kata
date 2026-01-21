@@ -6,9 +6,9 @@ export class TextReceiptPresenter extends ReceiptPresenter {
   private result: string = "";
 
   _layoutTotalLine(formatedPrice: string) {
-    const whitespaceSize =
+    const whiteSpaceSize =
       this.columns - this.TOTAL_WORD.length - formatedPrice.length;
-    const whitespace = this.getWhitespace(whitespaceSize);
+    const whitespace = this.getWhitespace(whiteSpaceSize);
 
     let line = this.EOL;
 
@@ -50,9 +50,9 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     formatedUnitPrice: string,
     formatedPrice: string,
   ) {
-    let whitespaceSize =
+    let whiteSpaceSize =
       this.columns - itemProductName.length - formatedPrice.length;
-    const whiteSpace = this.getWhitespace(whitespaceSize);
+    const whiteSpace = this.getWhitespace(whiteSpaceSize);
 
     let line = itemProductName + whiteSpace + formatedPrice + this.EOL;
 

@@ -26,8 +26,8 @@ export abstract class ReceiptPresenter {
         );
   }
 
-  protected getWhitespace(whitespaceSize: number): string {
-    return " ".repeat(whitespaceSize);
+  protected getWhitespace(whiteSpaceSize: number): string {
+    return " ".repeat(whiteSpaceSize);
   }
 
   abstract _layoutTotalLine(formatedPrice: string): void;
