@@ -1,9 +1,7 @@
-import {Product} from "./Product"
-
 export class Discount {
-
-    constructor(public readonly product: Product,
-                public readonly description: string,
-                public readonly discountAmount: number) {
-    }
+  constructor(
+    public readonly productDescription: string,
+    public readonly description: string,
+    public readonly discountAmount: number,
+  ) {}
 }

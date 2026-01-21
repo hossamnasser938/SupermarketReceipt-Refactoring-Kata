@@ -1,0 +1,5 @@
+toothpaste                          1.79
+toothbrush                          0.99
+bundle(toothpaste, toothbrush)     -0.28
+
+Total:                              2.50

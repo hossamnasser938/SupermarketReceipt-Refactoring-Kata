@@ -1,8 +1,9 @@
-import {ProductUnit} from "./ProductUnit"
+import { ProductUnit } from "./ProductUnit";
 
 export class Product {
-
-    constructor(public readonly name: string,
-                public readonly unit: ProductUnit) {
-    }
+  constructor(
+    public readonly name: string,
+    public readonly unit: ProductUnit,
+    public readonly price: number,
+  ) {}
 }
