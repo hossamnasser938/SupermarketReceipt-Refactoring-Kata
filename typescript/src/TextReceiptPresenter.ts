@@ -5,9 +5,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
   private result: string = "";
 
-  layoutTotalLine(totalPrice: number) {
-    let pricePresentation = this.format2Decimals(totalPrice);
-
+  _layoutTotalLine(pricePresentation: string) {
     const whitespaceSize =
       this.columns - this.TOTAL_WORD.length - pricePresentation.length;
     const whitespace = this.getWhitespace(whitespaceSize);

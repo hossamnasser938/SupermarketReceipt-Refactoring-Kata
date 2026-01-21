@@ -30,7 +30,13 @@ export abstract class ReceiptPresenter {
     return " ".repeat(whitespaceSize);
   }
 
-  abstract layoutTotalLine(totalPrice: number): void;
+  abstract _layoutTotalLine(pricePresentation: string): void;
+
+  layoutTotalLine(totalPrice: number) {
+    let pricePresentation = this.format2Decimals(totalPrice);
+
+    this._layoutTotalLine(pricePresentation);
+  }
 
   abstract layoutDiscountLine(
     discountDescription: string,
