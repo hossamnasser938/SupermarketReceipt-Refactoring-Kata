@@ -49,7 +49,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 2.5);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -87,7 +87,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 2);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -121,7 +121,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 3);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -154,7 +154,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 1);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -188,7 +188,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 4);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -221,7 +221,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 1);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -251,7 +251,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 6);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -280,7 +280,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem.quantity, 3);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -334,7 +334,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem2.quantity, 3);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -387,7 +387,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem2.quantity, 1);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -444,7 +444,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem2.quantity, 3);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });
@@ -501,7 +501,7 @@ describe("Supermarket", () => {
     assert.equal(receiptItem2.quantity, 2);
 
     this.verify(
-      new ReceiptPrinter(40).printReceipt(receipt, new TextReceiptPresenter()),
+      new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
       approvalConfig,
     );
   });

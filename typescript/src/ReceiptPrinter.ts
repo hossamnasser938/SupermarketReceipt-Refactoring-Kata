@@ -1,10 +1,7 @@
 import { Receipt } from "./model/Receipt";
 import { ReceiptPresenter } from "./ReceiptPresenter";
-import { TextReceiptPresenter } from "./TextReceiptPresenter";
 
 export class ReceiptPrinter {
-  public constructor(private readonly columns: number = 40) {}
-
   public printReceipt(
     receipt: Receipt,
     receiptPresenter: ReceiptPresenter,
