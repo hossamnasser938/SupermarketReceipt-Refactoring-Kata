@@ -38,11 +38,25 @@ export abstract class ReceiptPresenter {
     this._layoutTotalLine(pricePresentation);
   }
 
-  abstract layoutDiscountLine(
+  abstract _layoutDiscountLine(
+    discountDescription: string,
+    discountProductDescription: string,
+    pricePresentation: string,
+  ): void;
+
+  layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
     discountAmount: number,
-  ): void;
+  ) {
+    let pricePresentation = this.format2Decimals(discountAmount);
+
+    this._layoutDiscountLine(
+      discountDescription,
+      discountProductDescription,
+      pricePresentation,
+    );
+  }
 
   abstract layoutItemReceiptLine(
     itemProductName: string,

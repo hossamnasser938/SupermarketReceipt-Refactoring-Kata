@@ -19,13 +19,11 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     this.result += line;
   }
 
-  layoutDiscountLine(
+  _layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
-    discountAmount: number,
+    pricePresentation: string,
   ) {
-    let pricePresentation = this.format2Decimals(discountAmount);
-
     let line = "";
     line += discountDescription;
     line += "(";
