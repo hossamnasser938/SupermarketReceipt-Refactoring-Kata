@@ -8,17 +8,23 @@ export class ReceiptPrinter {
 
   public constructor(private readonly columns: number = 40) {}
 
-  private getItemReceiptLine(item: ReceiptItem) {
-    let price = this.format2Decimals(item.totalPrice);
-    let quantity = ReceiptPrinter.presentQuantity(item);
-    let name = item.product.name;
-    let unitPrice = this.format2Decimals(item.price);
+  private getItemReceiptLine(
+    itemQuantity: number,
+    itemQuantityPresentation: string,
+    itemPrice: number,
+    itemTotalPrice: number,
+    itemProductName: string,
+  ) {
+    let price = this.format2Decimals(itemTotalPrice);
+    let quantity = itemQuantityPresentation;
+    let name = itemProductName;
+    let unitPrice = this.format2Decimals(itemPrice);
 
     let whitespaceSize = this.columns - name.length - price.length;
     let line =
       name + ReceiptPrinter.getWhitespace(whitespaceSize) + price + this.EOL;
 
-    if (item.quantity != 1) {
+    if (itemQuantity != 1) {
       line += "  " + unitPrice + " * " + quantity + this.EOL;
     }
 
@@ -68,7 +74,13 @@ export class ReceiptPrinter {
   public printReceipt(receipt: Receipt): string {
     let result = "";
     for (const item of receipt.getItems()) {
-      const line = this.getItemReceiptLine(item);
+      const line = this.getItemReceiptLine(
+        item.quantity,
+        ReceiptPrinter.presentQuantity(item),
+        item.price,
+        item.totalPrice,
+        item.product.name,
+      );
       result += line;
     }
     for (const discount of receipt.getDiscounts()) {
