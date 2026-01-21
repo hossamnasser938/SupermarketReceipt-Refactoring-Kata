@@ -6,6 +6,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
 
   getTotalLine(totalPrice: number): string {
     let pricePresentation = this.format2Decimals(totalPrice);
+
     const whitespaceSize =
       this.columns - this.TOTAL_WORD.length - pricePresentation.length;
     const whitespace = this.getWhitespace(whitespaceSize);
@@ -55,6 +56,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     let price = this.format2Decimals(itemTotalPrice);
     let quantity = this.presentQuantity(itemProductUnit, itemQuantity);
     let unitPrice = this.format2Decimals(itemPrice);
+
     let whitespaceSize = this.columns - itemProductName.length - price.length;
     const whiteSpace = this.getWhitespace(whitespaceSize);
 
