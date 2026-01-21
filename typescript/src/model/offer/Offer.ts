@@ -8,5 +8,5 @@ export abstract class Offer {
     public readonly argument: number,
   ) {}
 
-  abstract calculateDiscount(productQuantities: ReceiptItem[]): Discount | null;
+  abstract calculateDiscount(receiptItems: ReceiptItem[]): Discount | null;
 }

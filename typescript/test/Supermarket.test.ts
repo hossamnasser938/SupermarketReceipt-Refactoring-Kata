@@ -310,4 +310,162 @@ describe("Supermarket", () => {
 
     this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
   });
+
+  it("Product bundle discount: one instance of the bundle", function (this) {
+    // ARRANGE
+    const toothpaste: Product = new Product(
+      "toothpaste",
+      ProductUnit.Each,
+      1.79,
+    );
+    catalog.addProduct(toothpaste);
+    const toothbrush: Product = new Product(
+      "toothbrush",
+      ProductUnit.Each,
+      0.99,
+    );
+    catalog.addProduct(toothbrush);
+
+    teller.addSpecialOffer(
+      SpecialOfferType.BundledDiscount,
+      [toothpaste, toothbrush],
+      10,
+    );
+
+    const cart: ShoppingCart = new ShoppingCart();
+    cart.addItemQuantity(toothpaste, 1);
+    cart.addItemQuantity(toothbrush, 1);
+
+    // ACT
+    const receipt: Receipt = teller.checksOutArticlesFrom(cart);
+
+    // ASSERT
+    assert.approximately(receipt.getTotalPrice(), 0.9 * (0.99 + 1.79), 0.01);
+    assert.isArray(receipt.getDiscounts());
+    assert.equal(receipt.getDiscounts().length, 1);
+    assert.equal(receipt.getItems().length, 2);
+
+    const receiptItem1 = receipt.getItems()[0];
+    const receiptItem2 = receipt.getItems()[1];
+
+    assert.equal(receiptItem1.product, toothpaste);
+    assert.equal(receiptItem1.price, 1.79);
+    assert.approximately(receiptItem1.totalPrice, 1.79, 0.01);
+    assert.equal(receiptItem1.quantity, 1);
+
+    assert.equal(receiptItem2.product, toothbrush);
+    assert.equal(receiptItem2.price, 0.99);
+    assert.approximately(receiptItem2.totalPrice, 0.99, 0.01);
+    assert.equal(receiptItem2.quantity, 1);
+
+    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+  });
+
+  it("Product bundle discount: exact multi instances of the bundle", function (this) {
+    // ARRANGE
+    const toothpaste: Product = new Product(
+      "toothpaste",
+      ProductUnit.Each,
+      1.79,
+    );
+    catalog.addProduct(toothpaste);
+    const toothbrush: Product = new Product(
+      "toothbrush",
+      ProductUnit.Each,
+      0.99,
+    );
+    catalog.addProduct(toothbrush);
+
+    teller.addSpecialOffer(
+      SpecialOfferType.BundledDiscount,
+      [toothpaste, toothbrush],
+      10,
+    );
+
+    const cart: ShoppingCart = new ShoppingCart();
+    cart.addItemQuantity(toothpaste, 3);
+    cart.addItemQuantity(toothbrush, 3);
+
+    // ACT
+    const receipt: Receipt = teller.checksOutArticlesFrom(cart);
+
+    // ASSERT
+    assert.approximately(
+      receipt.getTotalPrice(),
+      3 * 0.9 * (0.99 + 1.79),
+      0.01,
+    );
+    assert.isArray(receipt.getDiscounts());
+    assert.equal(receipt.getDiscounts().length, 1);
+    assert.equal(receipt.getItems().length, 2);
+
+    const receiptItem1 = receipt.getItems()[0];
+    const receiptItem2 = receipt.getItems()[1];
+
+    assert.equal(receiptItem1.product, toothpaste);
+    assert.equal(receiptItem1.price, 1.79);
+    assert.approximately(receiptItem1.totalPrice, 3 * 1.79, 0.01);
+    assert.equal(receiptItem1.quantity, 3);
+
+    assert.equal(receiptItem2.product, toothbrush);
+    assert.equal(receiptItem2.price, 0.99);
+    assert.approximately(receiptItem2.totalPrice, 3 * 0.99, 0.01);
+    assert.equal(receiptItem2.quantity, 3);
+
+    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+  });
+
+  it("Product bundle discount: not exact multi instances of the bundle", function (this) {
+    // ARRANGE
+    const toothpaste: Product = new Product(
+      "toothpaste",
+      ProductUnit.Each,
+      1.79,
+    );
+    catalog.addProduct(toothpaste);
+    const toothbrush: Product = new Product(
+      "toothbrush",
+      ProductUnit.Each,
+      0.99,
+    );
+    catalog.addProduct(toothbrush);
+
+    teller.addSpecialOffer(
+      SpecialOfferType.BundledDiscount,
+      [toothpaste, toothbrush],
+      10,
+    );
+
+    const cart: ShoppingCart = new ShoppingCart();
+    cart.addItemQuantity(toothpaste, 3);
+    cart.addItemQuantity(toothbrush, 2);
+
+    // ACT
+    const receipt: Receipt = teller.checksOutArticlesFrom(cart);
+
+    // ASSERT
+    assert.approximately(
+      receipt.getTotalPrice(),
+      1.79 + 2 * 0.9 * (0.99 + 1.79),
+      0.01,
+    );
+    assert.isArray(receipt.getDiscounts());
+    assert.equal(receipt.getDiscounts().length, 1);
+    assert.equal(receipt.getItems().length, 2);
+
+    const receiptItem1 = receipt.getItems()[0];
+    const receiptItem2 = receipt.getItems()[1];
+
+    assert.equal(receiptItem1.product, toothpaste);
+    assert.equal(receiptItem1.price, 1.79);
+    assert.approximately(receiptItem1.totalPrice, 3 * 1.79, 0.01);
+    assert.equal(receiptItem1.quantity, 3);
+
+    assert.equal(receiptItem2.product, toothbrush);
+    assert.equal(receiptItem2.price, 0.99);
+    assert.approximately(receiptItem2.totalPrice, 2 * 0.99, 0.01);
+    assert.equal(receiptItem2.quantity, 2);
+
+    this.verify(new ReceiptPrinter(40).printReceipt(receipt), approvalConfig);
+  });
 });

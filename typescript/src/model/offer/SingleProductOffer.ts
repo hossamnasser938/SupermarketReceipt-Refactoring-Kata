@@ -15,11 +15,13 @@ export abstract class SingleProductOffer extends Offer {
       );
   }
 
-  getDiscountProduct() {
+  protected getDiscountProduct(): Product {
     return this.products[0];
   }
 
-  getReceiptItem(receiptItems: ReceiptItem[]) {
+  protected getOfferReceiptItem(
+    receiptItems: ReceiptItem[],
+  ): ReceiptItem | undefined {
     const product = this.getDiscountProduct();
     return receiptItems.find((receiptItem) => receiptItem.product === product);
   }

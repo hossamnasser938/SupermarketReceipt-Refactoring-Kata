@@ -4,7 +4,7 @@ import { SingleProductOffer } from "./SingleProductOffer";
 
 export class TwoForAmountOffer extends SingleProductOffer {
   calculateDiscount(receiptItems: ReceiptItem[]): Discount | null {
-    const receiptItem = this.getReceiptItem(receiptItems);
+    const receiptItem = this.getOfferReceiptItem(receiptItems);
 
     if (!receiptItem) return null;
 
@@ -19,7 +19,11 @@ export class TwoForAmountOffer extends SingleProductOffer {
     const total =
       this.argument * Math.floor(quantity / x) + (quantity % 2) * unitPrice;
     const discountN = unitPrice * quantity - total;
-    const discount = new Discount(product, "2 for " + this.argument, discountN);
+    const discount = new Discount(
+      product.name,
+      "2 for " + this.argument,
+      discountN,
+    );
     return discount;
   }
 }

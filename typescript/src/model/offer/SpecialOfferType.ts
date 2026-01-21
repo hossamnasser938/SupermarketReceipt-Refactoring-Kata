@@ -3,4 +3,5 @@ export enum SpecialOfferType {
   TenPercentDiscount,
   TwoForAmount,
   FiveForAmount,
+  BundledDiscount,
 }

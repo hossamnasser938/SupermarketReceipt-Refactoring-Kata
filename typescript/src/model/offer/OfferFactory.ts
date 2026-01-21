@@ -1,4 +1,5 @@
 import { Product } from "../Product";
+import { ProductBundleDiscountOffer } from "./ProductBundleDiscountOffer";
 import { FiveForAmountOffer } from "./FiveForAmountOffer";
 import { Offer } from "./Offer";
 import { SpecialOfferType } from "./SpecialOfferType";
@@ -21,6 +22,8 @@ export class OfferFactory {
         return new ThreeForTwoOffer(products, argument);
       case SpecialOfferType.TwoForAmount:
         return new TwoForAmountOffer(products, argument);
+      case SpecialOfferType.BundledDiscount:
+        return new ProductBundleDiscountOffer(products, argument);
       default:
         throw new Error(`Unknown offerType: ${offerType}`);
     }

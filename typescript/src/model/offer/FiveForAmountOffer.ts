@@ -4,7 +4,7 @@ import { SingleProductOffer } from "./SingleProductOffer";
 
 export class FiveForAmountOffer extends SingleProductOffer {
   calculateDiscount(receiptItems: ReceiptItem[]): Discount | null {
-    const receiptItem = this.getReceiptItem(receiptItems);
+    const receiptItem = this.getOfferReceiptItem(receiptItems);
 
     if (!receiptItem) return null;
 
@@ -20,7 +20,7 @@ export class FiveForAmountOffer extends SingleProductOffer {
       unitPrice * quantity -
       (this.argument * numberOfXs + (quantity % 5) * unitPrice);
     const discount = new Discount(
-      product,
+      product.name,
       x + " for " + this.argument,
       discountTotal,
     );
