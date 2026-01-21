@@ -1,7 +1,5 @@
 import { ProductUnit } from "./model/ProductUnit";
-import { ReceiptItem } from "./model/ReceiptItem";
 import { Receipt } from "./model/Receipt";
-import { Discount } from "./model/Discount";
 
 export class ReceiptPrinter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
