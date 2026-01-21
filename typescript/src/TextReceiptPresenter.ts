@@ -3,8 +3,9 @@ import { ReceiptPresenter } from "./ReceiptPresenter";
 
 export class TextReceiptPresenter extends ReceiptPresenter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
+  private result: string = "";
 
-  layoutTotalLine(totalPrice: number): string {
+  layoutTotalLine(totalPrice: number) {
     let pricePresentation = this.format2Decimals(totalPrice);
 
     const whitespaceSize =
@@ -17,14 +18,14 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     line += whitespace;
     line += pricePresentation;
 
-    return line;
+    this.result += line;
   }
 
   layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
     discountAmount: number,
-  ): string {
+  ) {
     let pricePresentation = this.format2Decimals(discountAmount);
 
     let line = "";
@@ -43,7 +44,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     line += pricePresentation;
     line += this.EOL;
 
-    return line;
+    this.result += line;
   }
 
   layoutItemReceiptLine(
@@ -52,7 +53,7 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     itemQuantity: number,
     itemPrice: number,
     itemTotalPrice: number,
-  ): string {
+  ) {
     let price = this.format2Decimals(itemTotalPrice);
     let quantity = this.presentQuantity(itemProductUnit, itemQuantity);
     let unitPrice = this.format2Decimals(itemPrice);
@@ -66,10 +67,10 @@ export class TextReceiptPresenter extends ReceiptPresenter {
       line += "  " + unitPrice + " * " + quantity + this.EOL;
     }
 
-    return line;
+    this.result += line;
   }
 
   getResult(): string {
-    throw new Error("Method not implemented.");
+    return this.result;
   }
 }

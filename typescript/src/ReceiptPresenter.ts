@@ -30,13 +30,13 @@ export abstract class ReceiptPresenter {
     return " ".repeat(whitespaceSize);
   }
 
-  abstract layoutTotalLine(totalPrice: number): string;
+  abstract layoutTotalLine(totalPrice: number): void;
 
   abstract layoutDiscountLine(
     discountDescription: string,
     discountProductDescription: string,
     discountAmount: number,
-  ): string;
+  ): void;
 
   abstract layoutItemReceiptLine(
     itemProductName: string,
@@ -44,7 +44,7 @@ export abstract class ReceiptPresenter {
     itemQuantity: number,
     itemPrice: number,
     itemTotalPrice: number,
-  ): string;
+  ): void;
 
   abstract getResult(): string;
 }
