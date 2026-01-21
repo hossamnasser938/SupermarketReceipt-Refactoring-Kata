@@ -31,23 +31,26 @@ export class ReceiptPrinter {
       result += line;
     }
     for (const discount of receipt.getDiscounts()) {
+      let line = "";
       let productPresentation = discount.productPresentation;
       let pricePresentation = this.format2Decimals(discount.discountAmount);
       let description = discount.description;
-      result += description;
-      result += "(";
-      result += productPresentation;
-      result += ")";
-      result += ReceiptPrinter.getWhitespace(
+      line += description;
+      line += "(";
+      line += productPresentation;
+      line += ")";
+      line += ReceiptPrinter.getWhitespace(
         this.columns -
           3 -
           productPresentation.length -
           description.length -
           pricePresentation.length,
       );
-      result += "-";
-      result += pricePresentation;
-      result += this.EOL;
+      line += "-";
+      line += pricePresentation;
+      line += this.EOL;
+
+      result += line;
     }
     result += this.EOL;
     let pricePresentation = this.format2Decimals(receipt.getTotalPrice());
