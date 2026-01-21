@@ -9,14 +9,14 @@ export class ReceiptPrinter {
   public constructor(private readonly columns: number = 40) {}
 
   private getItemReceiptLine(
+    itemProductName: string,
+    itemProductUnit: ProductUnit,
     itemQuantity: number,
-    itemQuantityPresentation: string,
     itemPrice: number,
     itemTotalPrice: number,
-    itemProductName: string,
   ) {
     let price = this.format2Decimals(itemTotalPrice);
-    let quantity = itemQuantityPresentation;
+    let quantity = this.presentQuantity(itemProductUnit, itemQuantity);
     let name = itemProductName;
     let unitPrice = this.format2Decimals(itemPrice);
 
@@ -33,19 +33,19 @@ export class ReceiptPrinter {
 
   private getDiscountLine(
     discountDescription: string,
-    discountProductPresentation: string,
+    discountProductDescription: string,
     discountAmount: number,
   ) {
     let line = "";
     let pricePresentation = this.format2Decimals(discountAmount);
     line += discountDescription;
     line += "(";
-    line += discountProductPresentation;
+    line += discountProductDescription;
     line += ")";
     line += ReceiptPrinter.getWhitespace(
       this.columns -
         3 -
-        discountProductPresentation.length -
+        discountProductDescription.length -
         discountDescription.length -
         pricePresentation.length,
     );
@@ -75,18 +75,18 @@ export class ReceiptPrinter {
     let result = "";
     for (const item of receipt.getItems()) {
       const line = this.getItemReceiptLine(
+        item.product.name,
+        item.product.unit,
         item.quantity,
-        ReceiptPrinter.presentQuantity(item),
         item.price,
         item.totalPrice,
-        item.product.name,
       );
       result += line;
     }
     for (const discount of receipt.getDiscounts()) {
       const line = this.getDiscountLine(
         discount.description,
-        discount.productPresentation,
+        discount.productDescription,
         discount.discountAmount,
       );
       result += line;
@@ -106,14 +106,17 @@ export class ReceiptPrinter {
     }).format(number);
   }
 
-  private static presentQuantity(item: ReceiptItem): string {
-    return ProductUnit.Each == item.product.unit
+  private presentQuantity(
+    itemProductUnit: ProductUnit,
+    itemQuantity: number,
+  ): string {
+    return ProductUnit.Each == itemProductUnit
       ? // TODO make sure this is the simplest way to make something similar to the java version
         new Intl.NumberFormat("en-UK", { maximumFractionDigits: 0 }).format(
-          item.quantity,
+          itemQuantity,
         )
       : new Intl.NumberFormat("en-UK", { minimumFractionDigits: 3 }).format(
-          item.quantity,
+          itemQuantity,
         );
   }
 
