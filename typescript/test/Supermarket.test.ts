@@ -10,6 +10,7 @@ import { ReceiptPrinter } from "../src/ReceiptPrinter";
 import { assert } from "chai";
 import { OfferFactory } from "../src/model/offer/OfferFactory";
 import { TextReceiptPresenter } from "../src/TextReceiptPresenter";
+import { HTMLReceiptPresenter } from "../src/HTMLReceiptPresenter";
 const approvals = require("approvals");
 
 const approvalConfig = {
@@ -339,7 +340,7 @@ describe("Supermarket", () => {
     );
   });
 
-  it("Product bundle discount: one instance of the bundle", function (this) {
+  it("Product bundle discount: one instance of the bundle - text presenter", function (this) {
     // ARRANGE
     const toothpaste: Product = new Product(
       "toothpaste",
@@ -388,6 +389,59 @@ describe("Supermarket", () => {
 
     this.verify(
       new ReceiptPrinter().printReceipt(receipt, new TextReceiptPresenter()),
+      approvalConfig,
+    );
+  });
+
+  it("Product bundle discount: one instance of the bundle - html presenter", function (this) {
+    // ARRANGE
+    const toothpaste: Product = new Product(
+      "toothpaste",
+      ProductUnit.Each,
+      1.79,
+    );
+    catalog.addProduct(toothpaste);
+    const toothbrush: Product = new Product(
+      "toothbrush",
+      ProductUnit.Each,
+      0.99,
+    );
+    catalog.addProduct(toothbrush);
+
+    teller.addSpecialOffer(
+      SpecialOfferType.BundledDiscount,
+      [toothpaste, toothbrush],
+      10,
+    );
+
+    const cart: ShoppingCart = new ShoppingCart();
+    cart.addItemQuantity(toothpaste, 1);
+    cart.addItemQuantity(toothbrush, 1);
+
+    // ACT
+    const receipt: Receipt = teller.checksOutArticlesFrom(cart);
+
+    // ASSERT
+    assert.approximately(receipt.getTotalPrice(), 0.9 * (0.99 + 1.79), 0.01);
+    assert.isArray(receipt.getDiscounts());
+    assert.equal(receipt.getDiscounts().length, 1);
+    assert.equal(receipt.getItems().length, 2);
+
+    const receiptItem1 = receipt.getItems()[0];
+    const receiptItem2 = receipt.getItems()[1];
+
+    assert.equal(receiptItem1.product, toothpaste);
+    assert.equal(receiptItem1.price, 1.79);
+    assert.approximately(receiptItem1.totalPrice, 1.79, 0.01);
+    assert.equal(receiptItem1.quantity, 1);
+
+    assert.equal(receiptItem2.product, toothbrush);
+    assert.equal(receiptItem2.price, 0.99);
+    assert.approximately(receiptItem2.totalPrice, 0.99, 0.01);
+    assert.equal(receiptItem2.quantity, 1);
+
+    this.verify(
+      new ReceiptPrinter().printReceipt(receipt, new HTMLReceiptPresenter()),
       approvalConfig,
     );
   });
