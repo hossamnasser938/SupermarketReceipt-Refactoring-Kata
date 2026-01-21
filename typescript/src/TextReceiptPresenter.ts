@@ -5,18 +5,18 @@ export class TextReceiptPresenter extends ReceiptPresenter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
 
   getTotalLine(totalPrice: number): string {
-    let totalLine = this.EOL;
-
     let pricePresentation = this.format2Decimals(totalPrice);
-    let total = "Total: ";
-    let whitespace = this.getWhitespace(
-      this.columns - total.length - pricePresentation.length,
-    );
-    totalLine += total;
-    totalLine += whitespace;
-    totalLine += pricePresentation;
+    const whitespaceSize =
+      this.columns - this.TOTAL_WORD.length - pricePresentation.length;
+    const whitespace = this.getWhitespace(whitespaceSize);
 
-    return totalLine;
+    let line = this.EOL;
+
+    line += this.TOTAL_WORD;
+    line += whitespace;
+    line += pricePresentation;
+
+    return line;
   }
 
   getDiscountLine(
@@ -24,8 +24,9 @@ export class TextReceiptPresenter extends ReceiptPresenter {
     discountProductDescription: string,
     discountAmount: number,
   ): string {
-    let line = "";
     let pricePresentation = this.format2Decimals(discountAmount);
+
+    let line = "";
     line += discountDescription;
     line += "(";
     line += discountProductDescription;
@@ -53,11 +54,11 @@ export class TextReceiptPresenter extends ReceiptPresenter {
   ): string {
     let price = this.format2Decimals(itemTotalPrice);
     let quantity = this.presentQuantity(itemProductUnit, itemQuantity);
-    let name = itemProductName;
     let unitPrice = this.format2Decimals(itemPrice);
+    let whitespaceSize = this.columns - itemProductName.length - price.length;
+    const whiteSpace = this.getWhitespace(whitespaceSize);
 
-    let whitespaceSize = this.columns - name.length - price.length;
-    let line = name + this.getWhitespace(whitespaceSize) + price + this.EOL;
+    let line = itemProductName + whiteSpace + price + this.EOL;
 
     if (itemQuantity != 1) {
       line += "  " + unitPrice + " * " + quantity + this.EOL;

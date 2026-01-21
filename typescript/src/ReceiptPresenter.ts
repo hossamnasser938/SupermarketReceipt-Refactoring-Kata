@@ -1,6 +1,8 @@
 import { ProductUnit } from "./model/ProductUnit";
 
 export abstract class ReceiptPresenter {
+  protected readonly TOTAL_WORD: string = "Total: ";
+
   public constructor(protected readonly columns: number = 40) {}
 
   protected format2Decimals(number: number) {
