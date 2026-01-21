@@ -48,10 +48,10 @@ export class ReceiptPrinter {
     return line;
   }
 
-  private getTotalLine(receipt: Receipt) {
+  private getTotalLine(totalPrice: number) {
     let totalLine = "";
 
-    let pricePresentation = this.format2Decimals(receipt.getTotalPrice());
+    let pricePresentation = this.format2Decimals(totalPrice);
     let total = "Total: ";
     let whitespace = ReceiptPrinter.getWhitespace(
       this.columns - total.length - pricePresentation.length,
@@ -76,7 +76,7 @@ export class ReceiptPrinter {
 
     result += this.EOL;
 
-    const totalLine = this.getTotalLine(receipt);
+    const totalLine = this.getTotalLine(receipt.getTotalPrice());
 
     result += totalLine;
 
