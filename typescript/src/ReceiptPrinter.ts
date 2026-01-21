@@ -58,15 +58,21 @@ export class ReceiptPrinter {
       const line = this.getDiscountLine(discount);
       result += line;
     }
+
     result += this.EOL;
+
+    let totalLine = "";
+
     let pricePresentation = this.format2Decimals(receipt.getTotalPrice());
     let total = "Total: ";
     let whitespace = ReceiptPrinter.getWhitespace(
       this.columns - total.length - pricePresentation.length,
     );
-    result += total;
-    result += whitespace;
-    result += pricePresentation;
+    totalLine += total;
+    totalLine += whitespace;
+    totalLine += pricePresentation;
+
+    result += totalLine;
 
     return result;
   }
