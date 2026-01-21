@@ -1,6 +1,7 @@
 import { ProductUnit } from "./model/ProductUnit";
 import { ReceiptItem } from "./model/ReceiptItem";
 import { Receipt } from "./model/Receipt";
+import { Discount } from "./model/Discount";
 
 export class ReceiptPrinter {
   private readonly EOL = process.platform === "win32" ? "\r\n" : "\n";
@@ -24,6 +25,29 @@ export class ReceiptPrinter {
     return line;
   }
 
+  getDiscountLine(discount: Discount) {
+    let line = "";
+    let productPresentation = discount.productPresentation;
+    let pricePresentation = this.format2Decimals(discount.discountAmount);
+    let description = discount.description;
+    line += description;
+    line += "(";
+    line += productPresentation;
+    line += ")";
+    line += ReceiptPrinter.getWhitespace(
+      this.columns -
+        3 -
+        productPresentation.length -
+        description.length -
+        pricePresentation.length,
+    );
+    line += "-";
+    line += pricePresentation;
+    line += this.EOL;
+
+    return line;
+  }
+
   public printReceipt(receipt: Receipt): string {
     let result = "";
     for (const item of receipt.getItems()) {
@@ -31,25 +55,7 @@ export class ReceiptPrinter {
       result += line;
     }
     for (const discount of receipt.getDiscounts()) {
-      let line = "";
-      let productPresentation = discount.productPresentation;
-      let pricePresentation = this.format2Decimals(discount.discountAmount);
-      let description = discount.description;
-      line += description;
-      line += "(";
-      line += productPresentation;
-      line += ")";
-      line += ReceiptPrinter.getWhitespace(
-        this.columns -
-          3 -
-          productPresentation.length -
-          description.length -
-          pricePresentation.length,
-      );
-      line += "-";
-      line += pricePresentation;
-      line += this.EOL;
-
+      const line = this.getDiscountLine(discount);
       result += line;
     }
     result += this.EOL;
